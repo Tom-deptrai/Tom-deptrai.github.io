@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bo &amp; Dolly · Join my room</title>
+<meta name="description" content="A friend invited you to herd sheep together in Bo &amp; Dolly, a sheepdog logic puzzle.">
+<meta property="og:title" content="Bo &amp; Dolly · Join my room">
+<meta property="og:description" content="Herd sheep with me in Bo &amp; Dolly!">
+<meta property="og:image" content="https://tom-deptrai.github.io/bo-dolly/banner.jpg">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../bo.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../"><img src="../icon.png" alt=""><span>Bo &amp; Dolly</span></a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero"><img src="../banner.jpg" alt="Bo the sheepdog and Dolly the sheep on a paper hill"></div>
+
+  <section class="invite p">
+    <h1 id="t-invited">You're invited!</h1>
+    <p class="lead" id="t-lead">A friend wants to herd sheep with you in Bo &amp; Dolly.</p>
+    <div class="code p" id="code-box"><small id="t-code">Room code</small><b id="code">——— ———</b></div>
+    <div class="actions"><a class="btn big p" id="open" href="bodolly://room"><span id="t-open">Open in Bo &amp; Dolly</span></a></div>
+    <p class="how"><b id="t-noapp">Don't have the game yet?</b><br><span id="t-how">Install Bo &amp; Dolly, tap Play with friends and type this code.</span><br><span class="soon p" id="t-soon">Coming soon to the App Store and Google Play.</span></p>
+  </section>
+
+  <footer>
+    <span>© 2026 Nguyen Duc Dao</span>
+    <a href="../">Bo &amp; Dolly</a>
+    <a href="../privacy.html">Privacy</a>
+    <a href="../terms.html">Terms</a>
+    <a href="../support.html">Support</a>
+  </footer>
+</main>
+
+<script>
+/* The invite link: ?c=ROOMCODE (and &b=, who invited). Phones with the game open the room straight from the button;
+   the code is also shown big for anyone who types it in the game. Words follow the phone's language (the game's 9). */
+(function () {
+  var W = {
+    en: { invited: "You're invited!", lead: 'A friend wants to herd sheep with you in Bo & Dolly.', open: 'Open in Bo & Dolly', noapp: "Don't have the game yet?", how: 'Install Bo & Dolly, tap {entry} and type this code.', soon: 'Coming soon to the App Store and Google Play.', entry: 'Play with friends', code: 'Room code' },
+    de: { invited: 'Du bist eingeladen!', lead: 'Jemand möchte mit dir in Bo & Dolly Schafe hüten.', open: 'In Bo & Dolly öffnen', noapp: 'Noch kein Spiel?', how: 'Installiere Bo & Dolly, tippe auf „{entry}“ und gib diesen Code ein.', soon: 'Bald im App Store und bei Google Play.', entry: 'Mit Freunden spielen', code: 'Raumcode' },
+    es: { invited: '¡Tienes una invitación!', lead: 'Alguien quiere pastorear ovejas contigo en Bo & Dolly.', open: 'Abrir en Bo & Dolly', noapp: '¿Aún no tienes el juego?', how: 'Instala Bo & Dolly, toca «{entry}» y escribe este código.', soon: 'Pronto en App Store y Google Play.', entry: 'Jugar con amigos', code: 'Código de sala' },
+    fr: { invited: 'Une invitation pour toi !', lead: 'Quelqu’un veut garder des moutons avec toi dans Bo & Dolly.', open: 'Ouvrir dans Bo & Dolly', noapp: 'Pas encore le jeu ?', how: 'Installe Bo & Dolly, touche « {entry} » et saisis ce code.', soon: 'Bientôt sur l’App Store et Google Play.', entry: 'Jouer entre amis', code: 'Code du salon' },
+    it: { invited: 'Un invito per te!', lead: 'Qualcuno vuole radunare le pecore con te in Bo & Dolly.', open: 'Apri in Bo & Dolly', noapp: 'Non hai ancora il gioco?', how: 'Installa Bo & Dolly, tocca «{entry}» e inserisci questo codice.', soon: 'Presto su App Store e Google Play.', entry: 'Gioca con gli amici', code: 'Codice stanza' },
+    nl: { invited: 'Je bent uitgenodigd!', lead: 'Iemand wil samen met jou schapen hoeden in Bo & Dolly.', open: 'Openen in Bo & Dolly', noapp: 'Heb je de game nog niet?', how: 'Installeer Bo & Dolly, tik op ‘{entry}’ en typ deze code.', soon: 'Binnenkort in de App Store en op Google Play.', entry: 'Speel met vrienden', code: 'Kamercode' },
+    vi: { invited: 'Bạn được mời chơi!', lead: 'Một người bạn muốn cùng bạn lùa cừu trong Bo & Dolly.', open: 'Mở trong Bo & Dolly', noapp: 'Chưa có game?', how: 'Cài Bo & Dolly, bấm “{entry}” rồi gõ mã này.', soon: 'Sắp có trên App Store và Google Play.', entry: 'Chơi cùng bạn bè', code: 'Mã phòng' },
+    ja: { invited: '招待が届きました！', lead: 'Bo & Dollyで、いっしょにひつじを追いましょう。', open: 'Bo & Dollyで開く', noapp: 'まだゲームを持っていない？', how: 'Bo & Dollyを入れて「{entry}」をタップし、このコードを入力してください。', soon: 'App StoreとGoogle Playで近日公開。', entry: '友だちとあそぶ', code: 'ルームコード' },
+    ko: { invited: '초대가 도착했어요!', lead: 'Bo & Dolly에서 함께 양을 몰아요.', open: 'Bo & Dolly에서 열기', noapp: '아직 게임이 없나요?', how: 'Bo & Dolly를 설치하고 ‘{entry}’ 버튼을 누른 다음 이 코드를 입력하세요.', soon: 'App Store와 Google Play에 곧 출시돼요.', entry: '친구와 함께하기', code: '방 코드' }
+  };
+  var langs = (navigator.languages || [navigator.language || 'en']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
+  var lang = langs.filter(function (l) { return W[l]; })[0] || 'en', w = W[lang];
+  document.documentElement.lang = lang;
+  var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+  set('t-invited', w.invited); set('t-lead', w.lead); set('t-open', w.open); set('t-noapp', w.noapp);
+  set('t-how', w.how.replace('{entry}', w.entry)); set('t-soon', w.soon); set('t-code', w.code);
+  var q = new URLSearchParams(location.search), code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), by = (q.get('b') || '').replace(/[^A-Za-z0-9_-]/g, '');
+  if (/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
+    set('code', code.slice(0, 3) + ' ' + code.slice(3));
+    document.getElementById('open').href = 'bodolly://room?c=' + code + (by ? '&b=' + by : '');
+    document.title = 'Bo & Dolly · ' + code.slice(0, 3) + ' ' + code.slice(3);
+  } else {
+    document.getElementById('code-box').hidden = true;
+    document.getElementById('open').href = '../';
+  }
+})();
+</script>
+</body>
+</html>
