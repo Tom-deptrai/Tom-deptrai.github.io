@@ -3,13 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bo &amp; Dolly · Join my room</title>
+<meta name="robots" content="noindex, nofollow">
+<title>Bo &amp; Dolly: join my room</title>
 <meta name="description" content="A friend invited you to herd sheep together in Bo &amp; Dolly, a sheepdog logic puzzle.">
 <meta property="og:title" content="Bo &amp; Dolly · Join my room">
 <meta property="og:description" content="Herd sheep with me in Bo &amp; Dolly!">
 <meta property="og:image" content="https://tom-deptrai.github.io/bo-dolly/banner.jpg">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="../bo.css">
+<style>
+  /* The invite page of a Bo & Dolly room (the game's link: room/?c=<code>&b=<who invited>). A phone with the game
+     opens the room straight away (universal link / app link, .well-known at the site root) and never shows this
+     page; anyone else lands here: open in the game, or install it and type the code. Nine languages, the device's. */
+  .invite { margin: 18px 0 0; padding: 22px 20px 24px; text-align: center; --cut: var(--cut-sheet); }
+  .invite h1 { font: 900 30px/1.15 var(--display); margin: 2px 0 8px; }
+  .invite .lead { color: var(--soft); margin: 0 auto 18px; max-width: 30em; }
+  .label { font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  html[lang="ja"] .label, html[lang="ko"] .label { letter-spacing: 0; }
+  .code { display: flex; justify-content: center; gap: 6px; margin: 8px 0 18px; }
+  .code span { display: grid; place-items: center; width: 44px; height: 54px; font: 900 28px var(--display); --fill: var(--paper); --cut: var(--cut-b); }
+  .code span:nth-child(even) { --cut: var(--cut-a); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .actions .btn { border: 0; cursor: pointer; }
+  .actions .copy { --fill: var(--navy); font-size: 16px; }
+  .note { color: var(--soft); font-size: 14px; margin: 14px 0 0; }
+  .get { margin: 22px 0 0; padding: 18px 18px 20px; text-align: center; --cut: var(--cut-b); --fill: #e9efd9; }
+  .get h2 { margin: 0 0 6px; font-size: 21px; }
+  .get p { margin: 0 0 14px; }
+  .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .stores .btn { font-size: 17px; --fill: var(--teal); }
+  .missing { margin: 18px 0 0; padding: 18px; text-align: center; font-weight: 700; --fill: #f3dccf; --cut: var(--cut-b); }
+  @media (max-width: 380px) { .code span { width: 38px; height: 48px; font-size: 24px; } .invite h1 { font-size: 26px; } }
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -19,53 +44,86 @@
 <main class="wrap">
   <div class="hero"><img src="../banner.jpg" alt="Bo the sheepdog and Dolly the sheep on a paper hill"></div>
 
-  <section class="invite p">
-    <h1 id="t-invited">You're invited!</h1>
-    <p class="lead" id="t-lead">A friend wants to herd sheep with you in Bo &amp; Dolly.</p>
-    <div class="code p" id="code-box"><small id="t-code">Room code</small><b id="code">——— ———</b></div>
-    <div class="actions"><a class="btn big p" id="open" href="bodolly://room"><span id="t-open">Open in Bo &amp; Dolly</span></a></div>
-    <p class="how"><b id="t-noapp">Don't have the game yet?</b><br><span id="t-how">Install Bo &amp; Dolly, tap Play with friends and type this code.</span><br><span class="soon p" id="t-soon">Coming soon to the App Store and Google Play.</span></p>
+  <section class="invite p" id="invite" hidden>
+    <h1 data-t="hello"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="label" data-t="code"></div>
+    <div class="code" id="code" aria-live="polite"></div>
+    <div class="actions">
+      <a class="btn big p" id="open" href="#" data-t="open"></a>
+      <button type="button" class="btn copy p" id="copy" data-t="copy"></button>
+    </div>
+    <p class="note" data-t="nothing"></p>
   </section>
 
-  <footer>
-    <span>© 2026 Nguyen Duc Dao</span>
-    <a href="../">Bo &amp; Dolly</a>
-    <a href="../privacy.html">Privacy</a>
-    <a href="../terms.html">Terms</a>
-    <a href="../support.html">Support</a>
-  </footer>
+  <p class="missing p" id="missing" hidden data-t="missing"></p>
+
+  <section class="get p" id="get" hidden>
+    <h2 data-t="noapp"></h2>
+    <p data-t="steps"></p>
+    <div class="stores" id="stores">
+      <a class="btn p" id="ios" href="https://apps.apple.com/app/id6839918847">App Store</a>
+      <a class="btn p" id="android" href="https://play.google.com/store/apps/details?id=com.tomdeptrai.bodolly">Google Play</a>
+    </div>
+  </section>
+
+  <footer><span>© 2026 Nguyen Duc Dao</span><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../support.html">Support</a></footer>
 </main>
 
 <script>
-/* The invite link: ?c=ROOMCODE (and &b=, who invited). Phones with the game open the room straight from the button;
-   the code is also shown big for anyone who types it in the game. Words follow the phone's language (the game's 9). */
 (function () {
-  var W = {
-    en: { invited: "You're invited!", lead: 'A friend wants to herd sheep with you in Bo & Dolly.', open: 'Open in Bo & Dolly', noapp: "Don't have the game yet?", how: 'Install Bo & Dolly, tap {entry} and type this code.', soon: 'Coming soon to the App Store and Google Play.', entry: 'Play with friends', code: 'Room code' },
-    de: { invited: 'Du bist eingeladen!', lead: 'Jemand möchte mit dir in Bo & Dolly Schafe hüten.', open: 'In Bo & Dolly öffnen', noapp: 'Noch kein Spiel?', how: 'Installiere Bo & Dolly, tippe auf „{entry}“ und gib diesen Code ein.', soon: 'Bald im App Store und bei Google Play.', entry: 'Mit Freunden spielen', code: 'Raumcode' },
-    es: { invited: '¡Tienes una invitación!', lead: 'Alguien quiere pastorear ovejas contigo en Bo & Dolly.', open: 'Abrir en Bo & Dolly', noapp: '¿Aún no tienes el juego?', how: 'Instala Bo & Dolly, toca «{entry}» y escribe este código.', soon: 'Pronto en App Store y Google Play.', entry: 'Jugar con amigos', code: 'Código de sala' },
-    fr: { invited: 'Une invitation pour toi !', lead: 'Quelqu’un veut garder des moutons avec toi dans Bo & Dolly.', open: 'Ouvrir dans Bo & Dolly', noapp: 'Pas encore le jeu ?', how: 'Installe Bo & Dolly, touche « {entry} » et saisis ce code.', soon: 'Bientôt sur l’App Store et Google Play.', entry: 'Jouer entre amis', code: 'Code du salon' },
-    it: { invited: 'Un invito per te!', lead: 'Qualcuno vuole radunare le pecore con te in Bo & Dolly.', open: 'Apri in Bo & Dolly', noapp: 'Non hai ancora il gioco?', how: 'Installa Bo & Dolly, tocca «{entry}» e inserisci questo codice.', soon: 'Presto su App Store e Google Play.', entry: 'Gioca con gli amici', code: 'Codice stanza' },
-    nl: { invited: 'Je bent uitgenodigd!', lead: 'Iemand wil samen met jou schapen hoeden in Bo & Dolly.', open: 'Openen in Bo & Dolly', noapp: 'Heb je de game nog niet?', how: 'Installeer Bo & Dolly, tik op ‘{entry}’ en typ deze code.', soon: 'Binnenkort in de App Store en op Google Play.', entry: 'Speel met vrienden', code: 'Kamercode' },
-    vi: { invited: 'Bạn được mời chơi!', lead: 'Một người bạn muốn cùng bạn lùa cừu trong Bo & Dolly.', open: 'Mở trong Bo & Dolly', noapp: 'Chưa có game?', how: 'Cài Bo & Dolly, bấm “{entry}” rồi gõ mã này.', soon: 'Sắp có trên App Store và Google Play.', entry: 'Chơi cùng bạn bè', code: 'Mã phòng' },
-    ja: { invited: '招待が届きました！', lead: 'Bo & Dollyで、いっしょにひつじを追いましょう。', open: 'Bo & Dollyで開く', noapp: 'まだゲームを持っていない？', how: 'Bo & Dollyを入れて「{entry}」をタップし、このコードを入力してください。', soon: 'App StoreとGoogle Playで近日公開。', entry: '友だちとあそぶ', code: 'ルームコード' },
-    ko: { invited: '초대가 도착했어요!', lead: 'Bo & Dolly에서 함께 양을 몰아요.', open: 'Bo & Dolly에서 열기', noapp: '아직 게임이 없나요?', how: 'Bo & Dolly를 설치하고 ‘{entry}’ 버튼을 누른 다음 이 코드를 입력하세요.', soon: 'App Store와 Google Play에 곧 출시돼요.', entry: '친구와 함께하기', code: '방 코드' }
+  // the words of the page; {title} is the game's own button, in the same words as in the game (www/js/words)
+  var WORDS = {
+    en: { title: 'Play with friends', page: 'Bo & Dolly: join my room', hello: 'You’re invited!', lead: 'A friend wants to play Bo & Dolly with you. Join their room and herd the same pastures.', code: 'Room code', open: 'Open in the game', copy: 'Copy code', copied: 'Code copied', nothing: 'Nothing opened? Install the game first.', noapp: 'Don’t have the game yet?', steps: 'Install Bo & Dolly, tap “{title}” and enter this code.', missing: 'This invite has no room code. Ask your friend to send the link again.' },
+    de: { title: 'Mit Freunden spielen', page: 'Bo & Dolly: Komm in meinen Raum', hello: 'Du bist eingeladen!', lead: 'Jemand möchte mit dir Bo & Dolly spielen. Komm in den Raum und hüte dieselben Weiden.', code: 'Raumcode', open: 'Im Spiel öffnen', copy: 'Code kopieren', copied: 'Code kopiert', nothing: 'Nichts passiert? Installiere zuerst das Spiel.', noapp: 'Du hast das Spiel noch nicht?', steps: 'Installiere Bo & Dolly, tippe auf „{title}“ und gib diesen Code ein.', missing: 'In dieser Einladung fehlt der Raumcode. Lass dir den Link bitte noch einmal schicken.' },
+    es: { title: 'Jugar con amigos', page: 'Bo & Dolly: entra en mi sala', hello: '¡Te han invitado!', lead: 'Alguien quiere jugar contigo a Bo & Dolly. Entra en su sala y guía al rebaño por los mismos prados.', code: 'Código de sala', open: 'Abrir en el juego', copy: 'Copiar código', copied: 'Código copiado', nothing: '¿No se ha abierto nada? Instala primero el juego.', noapp: '¿Aún no tienes el juego?', steps: 'Instala Bo & Dolly, toca «{title}» e introduce este código.', missing: 'A esta invitación le falta el código de sala. Pide que te envíen el enlace otra vez.' },
+    fr: { title: 'Jouer entre amis', page: 'Bo & Dolly : rejoins mon salon', hello: 'Une invitation pour toi !', lead: 'Quelqu’un veut jouer à Bo & Dolly avec toi. Rejoins son salon et rassemble les moutons sur les mêmes prés.', code: 'Code du salon', open: 'Ouvrir dans le jeu', copy: 'Copier le code', copied: 'Code copié', nothing: 'Rien ne s’ouvre ? Installe d’abord le jeu.', noapp: 'Tu n’as pas encore le jeu ?', steps: 'Installe Bo & Dolly, touche « {title} » et saisis ce code.', missing: 'Cette invitation n’a pas de code de salon. Demande qu’on te renvoie le lien.' },
+    it: { title: 'Gioca con gli amici', page: 'Bo & Dolly: entra nella mia stanza', hello: 'Un invito per te!', lead: 'Qualcuno vuole giocare a Bo & Dolly con te. Entra nella sua stanza e guida il gregge sugli stessi pascoli.', code: 'Codice stanza', open: 'Apri nel gioco', copy: 'Copia codice', copied: 'Codice copiato', nothing: 'Non si è aperto niente? Installa prima il gioco.', noapp: 'Non hai ancora il gioco?', steps: 'Installa Bo & Dolly, tocca «{title}» e inserisci questo codice.', missing: 'In questo invito manca il codice stanza. Chiedi di inviarti di nuovo il link.' },
+    nl: { title: 'Speel met vrienden', page: 'Bo & Dolly: kom in mijn kamer', hello: 'Je bent uitgenodigd!', lead: 'Iemand wil Bo & Dolly met je spelen. Kom in de kamer en hoed dezelfde weides.', code: 'Kamercode', open: 'Openen in de game', copy: 'Kopieer code', copied: 'Code gekopieerd', nothing: 'Gebeurt er niets? Installeer eerst de game.', noapp: 'Heb je de game nog niet?', steps: 'Installeer Bo & Dolly, tik op ‘{title}’ en voer deze code in.', missing: 'Deze uitnodiging heeft geen kamercode. Vraag of de link nog een keer gestuurd wordt.' },
+    vi: { title: 'Chơi cùng bạn bè', page: 'Bo & Dolly: vào phòng của mình', hello: 'Bạn được mời chơi!', lead: 'Một người bạn muốn chơi Bo & Dolly cùng bạn. Vào phòng để cùng lùa cừu trên những bãi cỏ giống nhau.', code: 'Mã phòng', open: 'Mở trong game', copy: 'Chép mã', copied: 'Đã chép mã', nothing: 'Không thấy gì mở ra? Hãy cài game trước.', noapp: 'Chưa có game?', steps: 'Cài Bo & Dolly, chạm “{title}” rồi nhập mã này.', missing: 'Lời mời này thiếu mã phòng. Nhờ bạn gửi lại link nhé.' },
+    ja: { title: '友だちとあそぶ', page: 'Bo & Dolly：ルームへどうぞ', hello: '招待が届きました！', lead: '友だちがBo & Dollyでいっしょにあそびたがっています。ルームに入って、同じまきばでひつじを集めよう。', code: 'ルームコード', open: 'ゲームでひらく', copy: 'コードをコピー', copied: 'コードをコピーしました', nothing: '何もひらかない場合は、先にゲームをインストールしてください。', noapp: 'まだゲームを持っていませんか？', steps: 'Bo & Dollyをインストールして「{title}」をタップし、このコードを入力してください。', missing: 'この招待にはルームコードがありません。もう一度リンクを送ってもらってください。' },
+    ko: { title: '친구와 함께하기', page: 'Bo & Dolly: 내 방으로 오세요', hello: '초대장이 왔어요!', lead: '친구가 Bo & Dolly를 함께 하고 싶어 해요. 방에 들어와 같은 목장에서 양을 몰아 보세요.', code: '방 코드', open: '게임에서 열기', copy: '코드 복사', copied: '코드를 복사했어요', nothing: '아무것도 열리지 않나요? 먼저 게임을 설치하세요.', noapp: '아직 게임이 없나요?', steps: 'Bo & Dolly를 설치하고 ‘{title}’를 누른 다음 이 코드를 입력하세요.', missing: '이 초대에는 방 코드가 없어요. 링크를 다시 보내 달라고 하세요.' }
   };
-  var langs = (navigator.languages || [navigator.language || 'en']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
-  var lang = langs.filter(function (l) { return W[l]; })[0] || 'en', w = W[lang];
+  var params = new URLSearchParams(location.search);
+  var wanted = [params.get('lang')].concat(navigator.languages || [navigator.language || 'en']);
+  var lang = 'en';
+  for (var i = 0; i < wanted.length; i++) { var l = String(wanted[i] || '').slice(0, 2).toLowerCase(); if (WORDS[l]) { lang = l; break; } }
+  var w = WORDS[lang];
   document.documentElement.lang = lang;
-  var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
-  set('t-invited', w.invited); set('t-lead', w.lead); set('t-open', w.open); set('t-noapp', w.noapp);
-  set('t-how', w.how.replace('{entry}', w.entry)); set('t-soon', w.soon); set('t-code', w.code);
-  var q = new URLSearchParams(location.search), code = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), by = (q.get('b') || '').replace(/[^A-Za-z0-9_-]/g, '');
-  if (/^[A-HJ-NP-Z2-9]{6}$/.test(code)) {
-    set('code', code.slice(0, 3) + ' ' + code.slice(3));
-    document.getElementById('open').href = 'bodolly://room?c=' + code + (by ? '&b=' + by : '');
-    document.title = 'Bo & Dolly · ' + code.slice(0, 3) + ' ' + code.slice(3);
-  } else {
-    document.getElementById('code-box').hidden = true;
-    document.getElementById('open').href = '../';
-  }
+  document.title = w.page;
+  var nodes = document.querySelectorAll('[data-t]');
+  for (var j = 0; j < nodes.length; j++) nodes[j].textContent = w[nodes[j].getAttribute('data-t')].replace('{title}', w.title);
+
+  // the room: a code of 6 letters and numbers (as the game makes them), and who invited (for the invite reward)
+  var code = (params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), by = (params.get('b') || '').trim();
+  if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) { document.getElementById('missing').hidden = false; document.getElementById('get').hidden = false; document.getElementById('get').querySelector('p').hidden = true; return; }
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(by)) by = '';
+  var box = document.getElementById('code');
+  for (var k = 0; k < code.length; k++) { var s = document.createElement('span'); s.className = 'p'; s.textContent = code[k]; box.appendChild(s); }
+  box.setAttribute('aria-label', w.code + ': ' + code.split('').join(' '));
+  document.getElementById('invite').hidden = false;
+  document.title = 'Bo & Dolly · ' + code.slice(0, 3) + ' ' + code.slice(3);
+  document.getElementById('get').hidden = false;
+
+  // "Open in the game": the game's own address; on Android through Chrome's intent, which goes to Google Play when the
+  // game is not there
+  var query = 'c=' + encodeURIComponent(code) + (by ? '&b=' + encodeURIComponent(by) : '');
+  var android = /Android/i.test(navigator.userAgent), apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var play = document.getElementById('android').href;
+  document.getElementById('open').href = android
+    ? 'intent://room?' + query + '#Intent;scheme=bodolly;package=com.tomdeptrai.bodolly;S.browser_fallback_url=' + encodeURIComponent(play) + ';end'
+    : 'bodolly://room?' + query;
+  // the phone's own store first
+  if (android) document.getElementById('stores').insertBefore(document.getElementById('android'), document.getElementById('ios'));
+  else if (apple) document.getElementById('android').hidden = true;
+  if (android) document.getElementById('ios').hidden = true;
+
+  var copy = document.getElementById('copy');
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = w.copied; setTimeout(function () { copy.textContent = w.copy; }, 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () {});
+    else { var t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+  });
 })();
 </script>
 </body>
