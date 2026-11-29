@@ -11,5 +11,29 @@
         "47:98:E3:3F:A7:1E:DE:39:0E:23:85:F5:98:4E:4D:2E:19:03:E8:14:9F:41:AD:CE:70:CD:1F:B7:9F:D3:B0:71"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tomdeptrai.bodolly",
+      "sha256_cert_fingerprints": [
+        "26:25:B4:40:BE:A8:BB:29:07:14:CF:70:D3:73:09:F2:15:36:46:87:51:0B:02:A2:5C:B3:D0:94:7F:4B:11:16"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tomdeptrai.bodolly.qa",
+      "sha256_cert_fingerprints": [
+        "47:98:E3:3F:A7:1E:DE:39:0E:23:85:F5:98:4E:4D:2E:19:03:E8:14:9F:41:AD:CE:70:CD:1F:B7:9F:D3:B0:71"
+      ]
+    }
   }
 ]

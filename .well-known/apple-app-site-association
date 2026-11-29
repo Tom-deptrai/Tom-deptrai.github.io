@@ -2,7 +2,9 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["VZAHR6GK36.com.putmind.putmind"],
+        "appIDs": [
+          "VZAHR6GK36.com.putmind.putmind"
+        ],
         "components": [
           {
             "/": "/PutMind-Find-your-things/q",
@@ -11,6 +13,22 @@
           {
             "/": "/PutMind-Find-your-things/q/",
             "comment": "Same, with a trailing slash"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "VZAHR6GK36.com.tomdeptrai.bodolly",
+          "VZAHR6GK36.com.tomdeptrai.bodolly.qa"
+        ],
+        "components": [
+          {
+            "/": "/bo-dolly/room",
+            "comment": "Bo & Dolly: a friend's invite opens the room in the game"
+          },
+          {
+            "/": "/bo-dolly/room/*",
+            "comment": "Same, with a trailing slash or a code in the path"
           }
         ]
       }
